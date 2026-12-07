@@ -3,8 +3,10 @@ import axios from "axios";
 // 🧠 এখানে .env থেকে URL নিচ্ছি
 const API_URL = import.meta.env.VITE_API_BASE;
 
-export const PROD_IMAGE_BASE = "//nrbsoftware.com/setting/public/storage";
-export const IMAGE_BASE: string = import.meta.env.VITE_IMAGE_BASE || PROD_IMAGE_BASE;
+// Image base is derived from VITE_API_BASE automatically:
+//   http://127.0.0.1:8000/api                      -> http://127.0.0.1:8000/storage
+//   https://nrbsoftware.com/setting/public/api     -> https://nrbsoftware.com/setting/public/storage
+export const IMAGE_BASE: string = (API_URL as string).replace(/\/api\/?$/, "/storage");
 export const imgUrl = (path?: string | null) => (path ? `${IMAGE_BASE}/${path}` : "");
 
 const http = axios.create({ baseURL: API_URL, timeout: 15000 });

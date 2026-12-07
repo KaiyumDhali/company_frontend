@@ -1,4 +1,4 @@
-import { IMAGE_BASE, PROD_IMAGE_BASE, imgUrl } from "@/api";
+import { imgUrl } from "@/api";
 import { ClientData, CompanyData, GalleryData, getClients, getCompanies, getGalleries, getProducts, getReviews, getServices, getSliders, ProductData, ReviewData, ServiceData, SliderData } from "@/api";
 import Footer from "@/components/Footer";
 import Navigation from "@/components/Navigation";
@@ -57,17 +57,6 @@ const Home = () => {
       img.onload = () => {
         setBgUrl(imageUrl);
         setIsLoaded(true);
-      };
-      img.onerror = () => {
-        // missing on local backend -> try production storage
-        const fallback = imageUrl.replace(IMAGE_BASE, location.protocol + PROD_IMAGE_BASE);
-        if (fallback === imageUrl) return;
-        const img2 = new Image();
-        img2.src = fallback;
-        img2.onload = () => {
-          setBgUrl(fallback);
-          setIsLoaded(true);
-        };
       };
     }
   }, [sliders]);
