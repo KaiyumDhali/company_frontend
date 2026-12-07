@@ -1,3 +1,4 @@
+import { imgUrl } from "@/api";
 import { CompanyData, getCompanies } from "@/api";
 
 import { Button } from "@/components/ui/button";
@@ -67,7 +68,7 @@ const Navigation = () => {
             <Link to="/" className="flex items-center h-12">
               {logo ? (
                 <img decoding="async" 
-                  src={`//nrbsoftware.com/setting/public/storage/${logo}`}
+                  src={imgUrl(logo)}
                   alt="Company Logo"
                   className="h-12 w-auto object-contain"
                 />
