@@ -3,6 +3,32 @@ import axios from "axios";
 // 🧠 এখানে .env থেকে URL নিচ্ছি
 const API_URL = import.meta.env.VITE_API_BASE;
 
+export const IMAGE_BASE = "https://nrbsoftware.com/setting/public/storage";
+export const imgUrl = (path?: string | null) => (path ? `${IMAGE_BASE}/${path}` : "");
+
+const http = axios.create({ baseURL: API_URL, timeout: 15000 });
+
+// Registry: fetch function -> react-query key
+const keyRegistry = new Map<unknown, string>();
+export const keyOf = (fn: unknown): string => keyRegistry.get(fn) ?? "unknown";
+
+function makeGetter<T>(key: string, path: string) {
+    const fn = async (): Promise<T[]> => {
+        const res = await http.get<{ data: T[] }>(`/${path}`);
+        return res.data.data;
+    };
+    keyRegistry.set(fn, key);
+    return fn;
+}
+
+// One request that returns everything the Home page needs
+export const getHomeBundle = async (): Promise<Record<string, unknown[]>> => {
+    const res = await http.get<{ data: Record<string, unknown[]> }>("/home");
+    return res.data.data;
+};
+export const HOME_KEYS = ["services", "products", "reviews", "companies", "clients", "galleries", "sliders"] as const;
+export const ALL_KEYS = ["aboutss", "employees", "projects"] as const;
+
 
 //////////////////////////////////////////////////////
 // About
@@ -11,12 +37,7 @@ export interface AboutData {
     mission: string;
 }
 
-export const getAbouts = async (): Promise<AboutData[]> => {
-    const res = await axios.get<{ status: string; data: AboutData[] }>(
-        `${API_URL}/aboutss`
-    );
-    return res.data.data;
-};
+export const getAbouts = makeGetter<AboutData>("aboutss", "aboutss");
 
 
 //////////////////////////////////////////////////////
@@ -27,12 +48,7 @@ export interface ClientData {
     company_name: string;
 }
 
-export const getClients = async (): Promise<ClientData[]> => {
-    const res = await axios.get<{ status: string; data: ClientData[] }>(
-        `${API_URL}/clients`
-    );
-    return res.data.data;
-};
+export const getClients = makeGetter<ClientData>("clients", "clients");
 
 
 //////////////////////////////////////////////////////
@@ -46,12 +62,7 @@ export interface ReviewData {
     rating: number;
 }
 
-export const getReviews = async (): Promise<ReviewData[]> => {
-    const res = await axios.get<{ status: string; data: ReviewData[] }>(
-        `${API_URL}/reviews`
-    );
-    return res.data.data;
-};
+export const getReviews = makeGetter<ReviewData>("reviews", "reviews");
 
 
 //////////////////////////////////////////////////////
@@ -64,12 +75,7 @@ export interface SliderData {
     slider_image: string;
 }
 
-export const getSliders = async (): Promise<SliderData[]> => {
-    const res = await axios.get<{ status: string; data: SliderData[] }>(
-        `${API_URL}/sliders`
-    );
-    return res.data.data;
-};
+export const getSliders = makeGetter<SliderData>("sliders", "sliders");
 
 
 //////////////////////////////////////////////////////
@@ -82,12 +88,7 @@ export interface GalleryData {
     image: string;
 }
 
-export const getGalleries = async (): Promise<GalleryData[]> => {
-    const res = await axios.get<{ status: string; data: GalleryData[] }>(
-        `${API_URL}/galleries`
-    );
-    return res.data.data;
-};
+export const getGalleries = makeGetter<GalleryData>("galleries", "galleries");
 
 
 //////////////////////////////////////////////////////
@@ -106,12 +107,7 @@ export interface CompanyData {
     maps: string;
 }
 
-export const getCompanies = async (): Promise<CompanyData[]> => {
-    const res = await axios.get<{ status: string; data: CompanyData[] }>(
-        `${API_URL}/companies`
-    );
-    return res.data.data;
-};
+export const getCompanies = makeGetter<CompanyData>("companies", "companies");
 
 
 //////////////////////////////////////////////////////
@@ -133,12 +129,7 @@ export interface ServiceData {
     features: ServiceFeature[];
 }
 
-export const getServices = async (): Promise<ServiceData[]> => {
-    const res = await axios.get<{ status: string; data: ServiceData[] }>(
-        `${API_URL}/services`
-    );
-    return res.data.data;
-};
+export const getServices = makeGetter<ServiceData>("services", "services");
 
 
 //////////////////////////////////////////////////////
@@ -172,12 +163,7 @@ export interface ProductData {
     features: ProductFeature[];
 }
 
-export const getProducts = async (): Promise<ProductData[]> => {
-    const res = await axios.get<{ status: string; data: ProductData[] }>(
-        `${API_URL}/products`
-    );
-    return res.data.data;
-};
+export const getProducts = makeGetter<ProductData>("products", "products");
 
 
 //////////////////////////////////////////////////////
@@ -191,12 +177,7 @@ export interface EmployeeData {
     image: string;
 }
 
-export const getEmployees = async (): Promise<EmployeeData[]> => {
-    const res = await axios.get<{ status: string; data: EmployeeData[] }>(
-        `${API_URL}/employees`
-    );
-    return res.data.data;
-};
+export const getEmployees = makeGetter<EmployeeData>("employees", "employees");
 
 
 //////////////////////////////////////////////////////
@@ -212,9 +193,4 @@ export interface ProjectData {
     status: number;
 }
 
-export const getProjects = async (): Promise<ProjectData[]> => {
-    const res = await axios.get<{ status: string; data: ProjectData[] }>(
-        `${API_URL}/projects`
-    );
-    return res.data.data;
-};
+export const getProjects = makeGetter<ProjectData>("projects", "projects");

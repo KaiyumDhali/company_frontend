@@ -1,27 +1,29 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { keyOf } from "@/api";
+import { readCache, writeCache } from "@/lib/queryClient";
 
-// T is the type of data you will fetch (SliderData, ClientData, etc.)
+const EMPTY: never[] = [];
+
+// Same API as before ({ data, loading, error }) but now:
+//  - shared cache across all components/pages (Navigation + Home = 1 request)
+//  - instant paint from localStorage, silent background refresh
 export function useFetch<T>(fetchFn: () => Promise<T[]>) {
-    const [data, setData] = useState<T[]>([]);
-    const [loading, setLoading] = useState<boolean>(true);
-    const [error, setError] = useState<string | null>(null);
+  const key = keyOf(fetchFn);
 
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                setLoading(true);
-                const result = await fetchFn();   // call the API function
-                setData(result);
-            } catch (err) {
-                setError("Failed to fetch data");
-                console.error(err);
-            } finally {
-                setLoading(false);
-            }
-        };
+  const query = useQuery<T[]>({
+    queryKey: [key],
+    queryFn: async () => {
+      const result = await fetchFn();
+      writeCache(key, result);
+      return result;
+    },
+    initialData: () => readCache<T[]>(key),
+    initialDataUpdatedAt: 0, // cached copy is shown instantly, then revalidated
+  });
 
-        fetchData();
-    }, [fetchFn]);
-
-    return { data, loading, error };
+  return {
+    data: (query.data ?? EMPTY) as T[],
+    loading: query.isLoading,
+    error: query.isError ? "Failed to fetch data" : null,
+  };
 }

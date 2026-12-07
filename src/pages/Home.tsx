@@ -387,7 +387,7 @@ const Home = () => {
                       </div>
 
                       <Button
-                        variant=""
+                       
                         className="bg-primary w-full text-white mt-4 py-2 rounded-md shadow-sm hover:shadow-md transition-all"
                       >
                         <Link to="/contact" className="block w-full text-center">
@@ -401,7 +401,7 @@ const Home = () => {
           </div>
 
           <div className="text-center">
-            <Button className="text-white bg-primary" size="lg" variant="" asChild>
+            <Button className="text-white bg-primary" size="lg" asChild>
               <Link to="/products">
                 Explore All Solutions <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
@@ -436,7 +436,7 @@ const Home = () => {
                   <Card className="flex flex-col items-center justify-between p-4 hover:shadow-medium transition-all duration-300 bg-card border-border group">
                     <div className="flex items-center justify-center h-20 w-full">
                       <img
-                        src={`http://nrbsoftware.com/setting/public/storage/${client.image}`}
+                        src={`https://nrbsoftware.com/setting/public/storage/${client.image}`}
                         alt={client.company_name}
                         className="max-h-20 max-w-[80%] object-contain"
                         loading="lazy"
@@ -479,7 +479,7 @@ const Home = () => {
                     <Card className="group cursor-pointer overflow-hidden border-0 shadow-soft bg-background">
                       <div className="relative overflow-hidden">
                         <img
-                          src={`http://nrbsoftware.com/setting/public/storage/${image.image}`}
+                          src={`https://nrbsoftware.com/setting/public/storage/${image.image}`}
                           alt={image.title}
                           loading="lazy"
                           className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
@@ -504,7 +504,7 @@ const Home = () => {
                   <DialogContent className="max-w-4xl p-0 border-0">
                     <div className="relative">
                       <img
-                        src={`http://nrbsoftware.com/setting/public/storage/${image.image}`}
+                        src={`https://nrbsoftware.com/setting/public/storage/${image.image}`}
                         alt={image.title}
                         loading="lazy"
                         className="w-full h-auto rounded-lg"
