@@ -131,7 +131,7 @@ const Portfolio = () => {
                     <Card className="flex flex-col items-center justify-between p-4 hover:shadow-medium transition-all duration-300 bg-card border-border">
                       <div className="flex items-center justify-center h-20 w-full">
                         <img
-                          src={`https://nrbsoftware.com/setting/public/storage/${client.image}`}
+                          src={`//nrbsoftware.com/setting/public/storage/${client.image}`}
                           alt={client.company_name}
                           className="max-h-20 max-w-[80%] object-contain"
                           loading="lazy"
@@ -238,7 +238,7 @@ const ProjectCard = ({ project }: { project: ProjectData }) => {
 
       <div className="relative overflow-hidden">
         <img
-          src={`https://nrbsoftware.com/setting/public/storage/${project.image}`}
+          src={`//nrbsoftware.com/setting/public/storage/${project.image}`}
           alt={project.title}
           className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
           loading="lazy"

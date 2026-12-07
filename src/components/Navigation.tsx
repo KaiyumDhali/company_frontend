@@ -67,7 +67,7 @@ const Navigation = () => {
             <Link to="/" className="flex items-center h-12">
               {logo ? (
                 <img decoding="async" 
-                  src={`https://nrbsoftware.com/setting/public/storage/${logo}`}
+                  src={`//nrbsoftware.com/setting/public/storage/${logo}`}
                   alt="Company Logo"
                   className="h-12 w-auto object-contain"
                 />

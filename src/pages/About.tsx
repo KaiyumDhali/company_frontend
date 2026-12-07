@@ -189,7 +189,7 @@ const About = () => {
                       <div className="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden flex items-center justify-center bg-gradient-to-br from-primary to-accent">
                         {hasImage ? (
                           <img
-                            src={`https://nrbsoftware.com/setting/public/storage/${member.image}`}
+                            src={`//nrbsoftware.com/setting/public/storage/${member.image}`}
                             alt={member.name}
                             className="object-cover w-full h-full"
                             loading="lazy"

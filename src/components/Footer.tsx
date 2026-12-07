@@ -40,7 +40,7 @@ const Footer = () => {
               <div className="h-12 w-30 px-2 bg-gray-300 rounded-md flex items-center justify-center overflow-hidden">
                 {company?.left_logo ? (
                   <img decoding="async" 
-                    src={`https://nrbsoftware.com/setting/public/storage/${company.left_logo}`}
+                    src={`//nrbsoftware.com/setting/public/storage/${company.left_logo}`}
                     alt="Company Logo"
                     className="h-10 w-30 object-contain"
                   />

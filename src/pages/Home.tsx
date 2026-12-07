@@ -48,7 +48,7 @@ const Home = () => {
 
   useEffect(() => {
     if (sliders?.length > 0 && sliders[0]?.slider_image) {
-      const imageUrl = `https://nrbsoftware.com/setting/public/storage/${sliders[0].slider_image}`;
+      const imageUrl = `//nrbsoftware.com/setting/public/storage/${sliders[0].slider_image}`;
 
       const img = new Image();
       img.src = imageUrl;
@@ -436,7 +436,7 @@ const Home = () => {
                   <Card className="flex flex-col items-center justify-between p-4 hover:shadow-medium transition-all duration-300 bg-card border-border group">
                     <div className="flex items-center justify-center h-20 w-full">
                       <img
-                        src={`https://nrbsoftware.com/setting/public/storage/${client.image}`}
+                        src={`//nrbsoftware.com/setting/public/storage/${client.image}`}
                         alt={client.company_name}
                         className="max-h-20 max-w-[80%] object-contain"
                         loading="lazy"
@@ -479,7 +479,7 @@ const Home = () => {
                     <Card className="group cursor-pointer overflow-hidden border-0 shadow-soft bg-background">
                       <div className="relative overflow-hidden">
                         <img
-                          src={`https://nrbsoftware.com/setting/public/storage/${image.image}`}
+                          src={`//nrbsoftware.com/setting/public/storage/${image.image}`}
                           alt={image.title}
                           loading="lazy"
                           className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
@@ -504,7 +504,7 @@ const Home = () => {
                   <DialogContent className="max-w-4xl p-0 border-0">
                     <div className="relative">
                       <img
-                        src={`https://nrbsoftware.com/setting/public/storage/${image.image}`}
+                        src={`//nrbsoftware.com/setting/public/storage/${image.image}`}
                         alt={image.title}
                         loading="lazy"
                         className="w-full h-auto rounded-lg"
